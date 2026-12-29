@@ -1,0 +1,25 @@
+{
+    "course_id": "data-structure",
+    "course_name": "data-structure",
+    "course_auther": "Chao Peng",
+    "course_img_path": "/static/image/data-structure/book_cover-data-structure.png",
+    "description":"这个老师很懒，没有写介绍",
+    "lessons": [
+        {
+            "lesson_id": "L001",
+            "lesson_name": "Introduction to Data structure",
+            "markdown": "This is the introduction lesson.",
+            "markdown_prompt": "What is Data structure?",
+            "score_prompt": "Please provide an overview of CS.",
+            "lesson_img_path": "/static/image/data-structure/book_cover-data-structure.png"
+        },
+        {
+            "lesson_id": "L002",
+            "lesson_name": "Data Structures",
+            "markdown": "In this lesson, we cover Data Structures.",
+            "markdown_prompt": "What is an array?",
+            "score_prompt": "Explain how linked lists work.",
+            "lesson_img_path": "/static/image/data-structure/book_cover-data-structure.png"
+        }
+    ]
+}

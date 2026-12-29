@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="/static/css/navbar.css">
+<header class="navbar">
+    <div class="logo">
+        <h1>华实君：教学练评一体的虚拟助教</h1>
+    </div>
+    {% if role == 'teacher' %}
+        <!-- 如果是教师角色 -->
+        <div class="navbar-links">
+            <a href="/teacherindex">首页</a>
+            <a href="/teacherdashboard">课程</a>
+            <a href="/teachergrades">成绩</a>
+        </div>
+    {% else %}
+        <!-- 如果是学生角色 -->
+        <div class="navbar-links">
+            <a href="/">首页</a>
+            <a href="/dashboard">课程</a>
+            <a href="/grades">成绩</a>
+        </div>
+    {% endif %}
+
+    <div class="avatar dropdown">
+        <img src="/static/image/algorithm/book_cover.png" alt="个人头像" class="avatar-img">
+        <div class="dropdown-content">
+            <a href="/switch-role/{{'student' if role != 'teacher' else 'teacher'}}" id="switch-role">切换到学生/教师</a>
+            <a href="/logout" id="logout">注销</a>
+        </div>
+    </div>
+</header>

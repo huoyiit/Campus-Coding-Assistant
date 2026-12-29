@@ -1,0 +1,13 @@
+markdown
+flask
+flask-socketio
+flask-pymongo
+cos-python-sdk-v5
+websocket-client
+eventlet
+flask_sqlalchemy
+flask-cors
+pydantic
+psutil
+markdown-it-py
+mdit-py-plugins

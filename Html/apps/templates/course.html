@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>课程详情</title>
+    <link rel="stylesheet" href="/static/css/course.css">
+</head>
+<body>
+    
+    {% include 'navbar.html' %}  <!-- 引入navbar.html -->
+
+    <!-- 课程详情主体部分 -->
+    <div class="course-details">
+        <!-- 上半部分：课程封面和详情 -->
+        <div class="course-overview">
+            <div class="course-cover">
+                <img src="{{course_data.course_img_path}}" alt="课程封面" class="cover-image">
+            </div>
+            <div class="course-info">
+                <h2 class="course-title">{{course_data.course_name}}</h2>
+                <p class="course-author">作者：{{course_data.course_auther}}</p>
+                <p class="course-description">
+                    {{course_data.description}}
+                </p>
+                
+            </div>
+        </div>
+        <hr/>
+        <br/>
+        <!-- 下半部分：课程教案列表 -->
+        <div class="lesson-plans">
+            <!-- <h3>课程教案</h3> -->
+            <div class="lesson-cards">
+                <!-- 每个教案的卡片 -->
+             {% for lesson in course_data.lessons %}
+                <div class="lesson-card">
+                    <img src="{{lesson.lesson_img_path}}" alt="教案封面" class="lesson-image">
+                    <div class="lesson-info">
+                        <h4 class="lesson-title">{{lesson.lesson_name}}</h4>
+                        <p class="lesson-description">{{lesson.markdown}}</p>
+                    </div>
+                </div>
+                 
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    var course_id = "{{course_id}}";
+
+</script>
+</html>

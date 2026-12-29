@@ -1,0 +1,228 @@
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* 使整个页面占据全屏 */
+}
+
+#topbar {
+  padding: 5px;
+  background-color: #f1f1f1;
+  border-bottom: 1px solid #ddd;
+}
+  /* 核心容器设置为 Flexbox */
+  #container {
+    display: flex;
+    height: 100vh; /* 高度占满整个视口 */
+}
+
+/* 文件树区域（左侧） */
+#fileTree {
+    width: 20%;  /* 固定宽度为 20% */
+    height: 100vh;
+    border-right: 1px solid #ddd;
+    overflow-y: auto;
+    background-color: #f0f0f0;  /* 背景颜色可调整 */
+}
+
+/* 右侧的内容区域，分为编辑器和终端 */
+#contentArea {
+    display: flex;
+    flex-direction: column;
+    width: 80%;  /* 右侧占据 80% */
+}
+
+/* 编辑器部分 */
+#editorContainer {
+    border-bottom: 1px solid #ddd;
+    background-color: #f5f5f5;  /* 可以调整编辑器背景颜色 */
+    height: 70vh;
+}
+
+/* 终端部分 */
+#terminal {
+    flex-grow: 1;  /* 终端占据剩余的空间 */
+    border-top: 1px solid #ddd;
+    background-color: black;
+    color: white;  /* 终端文本颜色 */
+    overflow-y: auto;
+}
+#searchSidebar {  border-left: 1px solid #ddd;  display: none; overflow-y: auto; }
+
+  /* 按钮默认样式 */
+  #topbar button {
+      background: none;
+      border: none;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px;
+      color: #333;
+      transition: color 0.3s ease;
+  }
+
+  /* 鼠标悬浮时改变图标的颜色 */
+  #topbar button:hover {
+      color: #007bff;
+  }
+
+  /* 按钮动画效果 */
+  @keyframes bounce {
+    0% { transform: scale(1);color: #007bff; }
+    30% { transform: scale(1.2); color: #007bff;}
+    50% { transform: scale(1); color: #007bff;}
+    70% { transform: scale(1.2); color: #007bff;}
+    100% { transform: scale(1); color: #007bff;}
+  }
+
+  .bounce-animation {
+    animation: bounce 0.5s ease-in-out; /* 持续0.5秒 */
+  }
+
+  .bigger-color {
+    color: #007bff; /* 点击后颜色变化 */
+    font-size: 14px; /* 放大字体 */
+  }
+
+  /* 可以根据需要设置按钮的大小和间距 */
+  #newFileBtn, #newFolderBtn, #toggleSearchBtn, #refreshBtn, #openTerminalBtn, #saveBtn {
+    margin-right: 10px;
+  }
+  
+
+  #terminal {
+    flex-grow: 1;
+    border-top: 1px solid #ddd;
+    background-color: black;
+}
+
+
+
+/* 默认树节点样式 */
+.tree-item {
+  padding: 4px 8px;  /* 调整左右内边距 */
+  margin: 2px 0;
+  border-radius: 4px;
+  cursor: pointer;
+  align-items: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* 鼠标悬停时的动画效果 */
+.tree-item:hover {
+  background-color: #d3d3d3;
+  transform: scale(1.02);  /* 略微放大 */
+}
+
+/* 选中项的样式 */
+.tree-item.selected {
+  background-color: #42aaef;  /* 选中项背景颜色 */
+  color: rgb(32, 32, 32);  /* 选中项字体颜色 */
+  border: 2px solid #000000;
+}
+
+/* 文件夹样式 */
+.directory {
+  background-color: #e6e6e6;  /* 文件夹背景色 */
+  color: rgb(32, 32, 32);  /* 文件夹字体颜色 */
+}
+
+.directory i {
+  margin-right: 8px;  /* 图标与文本之间的间距 */
+}
+
+.directory:hover {
+  background-color: #42aaef;  /* 悬停时的文件夹颜色 */
+  color: rgb(32, 32, 32);  /* 悬停时字体变白 */
+}
+
+/* 文件样式 */
+.file {
+  background-color: #e6e6e6;  /* 文件背景色 */
+  color: rgb(32, 32, 32);  /* 文件字体颜色 */
+}
+
+.file i {
+  margin-right: 8px;  /* 图标与文本之间的间距 */
+}
+
+.file:hover {
+  background-color: #42aaef;  /* 文件悬停时背景 */
+  color: rgb(32, 32, 32);  /* 悬停时字体颜色 */
+}
+
+/* 处理文件夹和文件图标 */
+.directory i::before {
+  content: "\f07b";  /* 文件夹图标 */
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+}
+
+.file i::before {
+  content: "\f15b";  /* 文件图标 */
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+}
+
+/* 树节点的层级缩进 */
+.tree-item-level-1 {
+  padding-left: 20px;
+}
+
+.tree-item-level-2 {
+  padding-left: 40px;
+}
+
+.tree-item-level-3 {
+  padding-left: 60px;
+}
+
+.tree-item-level-4 {
+  padding-left: 80px;
+}
+
+.tree-item-level-5 {
+  padding-left: 100px;
+}
+
+.tree-item-level-6 {
+  padding-left: 120px;
+}
+
+.tree-item-level-7 {
+  padding-left: 140px;
+}
+
+
+
+/* 隐藏右键菜单 */
+.context-menu {
+  position: absolute;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  display: none; /* 默认隐藏 */
+  z-index: 1000;
+  border-radius: 5px;
+  width: 150px;
+}
+
+.context-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.context-menu li {
+  padding: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.context-menu li:hover {
+  background-color: #f0f0f0;
+}
+
+/* 选中状态样式 */
+.context-menu .active {
+  background-color: #d3d3d3;
+}
