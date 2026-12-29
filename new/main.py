@@ -365,7 +365,7 @@ def demo8():
 
     llm = ChatOpenAI(
         model=os.getenv("MODEL", "gpt-4.1-nano"),
-        base_url=os.getenv("BASE_CHAT_URL", "https://www.dmxapi.com/v1"),
+        base_url=os.getenv("BASE_CHAT_URL", "https://your-llm-api.example.com/v1"),
         api_key=os.getenv("OPENAI_API_KEY") or os.getenv("DMXAPI_KEY"),
         timeout=30,             # ← 超时：SDK 自带
         max_retries=3,          # ← 重试：SDK 自带

@@ -40,7 +40,7 @@ function readConfigFile(folderPath) {
 function establishSocketConnection(){
     vscode.window.showInformationMessage('Connecting to server...');
 
-    vs_socket = io('ws://59.78.194.131:5000/vscode');
+    vs_socket = io('ws://your-server-ip:5000/vscode');  // TODO: 替换为实际服务器地址
     vs_socket.on('connect', () => {
         vscode.window.showInformationMessage('Connected to server');
         vs_socket.emit('login', { config: config });

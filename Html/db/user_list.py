@@ -55,8 +55,7 @@ class UserList:
 # user_list = UserList()
 
 # # 添加用户
-# user_list.add_user("user123", "password123")
-# user_list.add_user("user456", "password456")
+# user_list.add_user("example_user", "example_password")
 
 # # 获取用户
 # user = user_list.get_user("user123")

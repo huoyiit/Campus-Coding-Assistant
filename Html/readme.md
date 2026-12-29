@@ -6,4 +6,4 @@
 ![1728381936172](image/readme/1728381936172.png)
 
 
-2. 打开指定的文件夹的方式：`http://localhost:9888/?workspace=/mnt/c/CAKE/vscode/example_folder&folder=/mnt/c/CAKE/vscode/example_folder`
+2. 打开指定的文件夹的方式：`http://localhost:9888/?workspace=/path/to/example_folder&folder=/path/to/example_folder`
